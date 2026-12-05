@@ -1,0 +1,58 @@
+/* 행성 합치기 — 짙은 밤하늘 바탕에 밝은 천체 */
+
+:root {
+  --paper:       #0B1026;
+  --paper-warm:  #151C3D;
+  --paper-dark:  #1D2650;
+  --hairline:    #34407A;
+
+  --ink:         #EEF1FF;
+  --ink-soft:    #C4CAE8;
+  --ink-mute:    #959DC6;
+
+  --accent:      #3B63D6;
+  --accent-ink:  #FFFFFF;
+  --good:        #5CD69B;
+  --danger:      #FF7A7A;
+  --coin:        #F0B93A;
+  --label-bg:    #EEF1FF;
+  --label-ink:   #0B1026;
+
+  /* 통 */
+  --tube:        #10173A;
+  --tube-edge:   #4A5AA0;
+  --star:        #DCE3FF;
+  --line:        #FF7A6B;
+  --line-calm:   #7884B8;
+  --guide:       #FFFFFF;
+  --warn:        #FF4D4D;
+  --flash:       #FFFFFF;
+  --float-ink:   #FFFFFF;
+  --float-edge:  #0B1026;
+  --overlay:     rgba(11, 16, 38, 0.72);
+
+  /* 천체 공통 */
+  --light:       rgba(255, 255, 255, 0.30);
+  --shade:       rgba(4, 6, 24, 0.50);
+  --dark:        rgba(20, 12, 10, 0.30);
+  --cloud:       #F4F7FF;
+  --storm:       #C2462E;
+  --corona:      rgba(255, 196, 60, 0.45);
+
+  /* 천체 1~11 (바탕 / 무늬): 운석, 소행성, 달, 수성, 화성, 금성, 지구, 해왕성, 토성, 목성, 태양 */
+  --body-1:  #7C7A8A;  --mark-1:  #4D4B5C;
+  --body-2:  #C79B6A;  --mark-2:  #8A6542;
+  --body-3:  #E4E2DB;  --mark-3:  #ABA69C;
+  --body-4:  #93AFCB;  --mark-4:  #5F7B98;
+  --body-5:  #D5583A;  --mark-5:  #F7E9DF;
+  --body-6:  #F3D27A;  --mark-6:  #D7A445;
+  --body-7:  #2F7FD6;  --mark-7:  #4DB86C;
+  --body-8:  #3A55D8;  --mark-8:  #7894F2;
+  --body-9:  #E6C47E;  --mark-9:  #F7E7BD;
+  --body-10: #E3A86E;  --mark-10: #A9653B;
+  --body-11: #FFC93C;  --mark-11: #FFE89A;
+
+  --font-display: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-body:    "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-num:     "IBM Plex Sans KR", "Pretendard", sans-serif;
+}
