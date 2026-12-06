@@ -35,8 +35,8 @@ function ResultScreen({ result, store, offline = false, onAgain, onMain }) {
         {earned && earned.error && <div style={{ ...RS_LINE, color: 'var(--danger)' }}>코인을 저장하지 못했습니다.</div>}
       </div>
       <StoreNotes store={store} offline={offline} />
-      <PrimaryButton onClick={onAgain} disabled={store.loading}>다시 하기</PrimaryButton>
-      <PrimaryButton variant="secondary" onClick={onMain}>메인으로</PrimaryButton>
+      <PrimaryButton onClick={onAgain} disabled={store.loading}>한 판 더</PrimaryButton>
+      <PrimaryButton variant="secondary" onClick={onMain}>처음으로</PrimaryButton>
       <AdSlot place="result" style={{ marginTop: 8 }} />
     </ScreenPage>
   );

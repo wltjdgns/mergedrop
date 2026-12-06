@@ -82,7 +82,7 @@ function MS_Title() {
   return (
     <div style={{ textAlign: 'center', marginBottom: 8 }}>
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--ink)', margin: 0 }}>행성 합치기</h1>
-      <p style={{ ...MS_note, marginTop: 6 }}>중간 광고 없이 한 판</p>
+      <p style={{ ...MS_note, marginTop: 6 }}>떨어뜨리고 합쳐서 태양까지</p>
     </div>
   );
 }
@@ -142,11 +142,20 @@ function MS_Stat({ label, value }) {
   );
 }
 
-const MS_HOWTO = [
-  '통 위에서 좌우로 끌어 자리를 정하고 손을 떼면 천체가 떨어집니다. PC에서는 마우스 클릭이나 ←/→와 스페이스.',
-  '같은 천체 둘이 닿으면 한 단계 큰 천체로 합쳐지고 점수를 얻습니다. 태양 둘은 함께 사라집니다.',
-  '위쪽 선 위에 천체가 2초 넘게 머물면 끝납니다.',
-];
+// two equal bodies touch and become one body a tier up
+function MS_HowTo() {
+  const sign = { fontSize: 18, fontWeight: 700, color: 'var(--ink-mute)' };
+  return (
+    <div data-howto style={{ ...MS_card, display: 'flex', alignItems: 'center', gap: 14, padding: '10px 14px' }}>
+      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+        <BodyIcon tier={3} size={26} /><span style={sign}>+</span><BodyIcon tier={3} size={26} /><span style={sign}>→</span><BodyIcon tier={4} size={36} />
+      </div>
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--ink-soft)', wordBreak: 'keep-all' }}>
+        같은 천체 둘이 닿으면 한 단계 큰 천체가 돼요. 위쪽 선 위에 2초 넘게 머물면 끝나요.
+      </p>
+    </div>
+  );
+}
 
 function MainScreen({ user, offline = false, store, onStart, onLogin, onLogout, onGuest, onNickname }) {
   const [askName, setAskName] = React.useState(false);
@@ -177,9 +186,7 @@ function MainScreen({ user, offline = false, store, onStart, onLogin, onLogout, 
       <StoreNotes store={store} offline={offline} />
       <PrimaryButton onClick={onStart} disabled={store.loading}>시작하기</PrimaryButton>
 
-      <ol data-howto style={{ ...MS_card, margin: 0, padding: '12px 16px 12px 34px', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, lineHeight: 1.5, color: 'var(--ink-soft)' }}>
-        {MS_HOWTO.map(t => <li key={t}>{t}</li>)}
-      </ol>
+      <MS_HowTo />
       <div style={{ ...MS_card, padding: '12px 12px' }}>
         <TierLadder layout="grid" maxIcon={34} current={p.bestTier} />
       </div>
