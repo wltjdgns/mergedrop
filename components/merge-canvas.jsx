@@ -7,7 +7,18 @@ const MC_NO_DASH = [];
 // Star field in world units, fixed so every frame draws the same sky.
 const MC_STARS = (() => { const g = MergeRules.makeRng(77); return Array.from({ length: 36 }, () => [g() * MergeRules.WORLD.width, g() * MergeRules.WORLD.height, 0.6 + g() * 0.9, 0.25 + g() * 0.5]); })();
 
+// 테마가 바뀌면 색을 다시 읽는다 (첫 그리기 때도 읽음)
 let MC_pal = null;
+window.addEventListener('jikeho-theme', () => { MC_pal = null; });
+function MC_useTheme() {
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => {
+    const on = () => setN(k => k + 1);
+    window.addEventListener('jikeho-theme', on);
+    return () => window.removeEventListener('jikeho-theme', on);
+  }, []);
+  return n;
+}
 function MC_palette() {
   if (MC_pal) return MC_pal;
   const cs = getComputedStyle(document.documentElement);
@@ -16,15 +27,15 @@ function MC_palette() {
     body: MergeRules.TIERS.map(t => v(t.color)), mark: MergeRules.TIERS.map(t => v(t.mark)),
     tube: v('--tube'), tubeEdge: v('--tube-edge'), star: v('--star'), line: v('--line'), lineCalm: v('--line-calm'), guide: v('--guide'),
     warn: v('--warn'), flash: v('--flash'), floatInk: v('--float-ink'), floatEdge: v('--float-edge'),
-    light: v('--light'), shade: v('--shade'), dark: v('--dark'), cloud: v('--cloud'), storm: v('--storm'), corona: v('--corona'),
+    light: v('--light'), shade: v('--shade'), dark: v('--dark'), cloud: v('--cloud'), storm: v('--storm'), corona: v('--corona'), rim: v('--rim'),
   };
   return MC_pal;
 }
 
 // Gradients in unit space (drawn after scaling by the radius), made once per context.
 function MC_grads(ctx) {
-  if (ctx.__mcGrads) return ctx.__mcGrads;
   const P = MC_palette();
+  if (ctx.__mcGrads && ctx.__mcGrads.P === P) return ctx.__mcGrads;
   const shade = ctx.createRadialGradient(-0.38, -0.42, 0.05, 0, 0, 1);
   shade.addColorStop(0, P.light);
   shade.addColorStop(0.45, 'rgba(0,0,0,0)');
@@ -35,7 +46,7 @@ function MC_grads(ctx) {
   const core = ctx.createRadialGradient(-0.2, -0.25, 0.05, 0, 0, 1);
   core.addColorStop(0, P.mark[10]);
   core.addColorStop(1, P.body[10]);
-  ctx.__mcGrads = { shade, corona, core };
+  ctx.__mcGrads = { P, shade, corona, core };
   return ctx.__mcGrads;
 }
 
@@ -128,6 +139,24 @@ function MC_pattern(ctx, pattern, i, P) {
   }
 }
 
+// 밝은 하늘에서 천체 가장자리 (어두운 테마에서는 투명)
+function MC_rim(ctx, P, r, rr) {
+  ctx.strokeStyle = P.rim;
+  ctx.lineWidth = Math.max(0.035, 1 / r);
+  ctx.beginPath(); ctx.arc(0, 0, rr, 0, MC_TAU); ctx.stroke();
+}
+
+// 토성 고리 반쪽: 가장자리 색을 굵게 깔고 그 위에 고리 색
+function MC_ring(ctx, P, i, r, a0, a1) {
+  ctx.beginPath(); ctx.ellipse(0, 0, 0.97, 0.3, -0.35, a0, a1);
+  ctx.strokeStyle = P.rim;
+  ctx.lineWidth = 0.1 + 2 * Math.max(0.035, 1 / r);
+  ctx.stroke();
+  ctx.strokeStyle = P.mark[i];
+  ctx.lineWidth = 0.1;
+  ctx.stroke();
+}
+
 // One body as a patterned disc; the pattern turns with the body, the light stays top-left.
 function MC_drawBody(ctx, tier, x, y, r, angle, alpha) {
   const P = MC_palette(), G = MC_grads(ctx), i = tier - 1, pattern = MergeRules.TIERS[i].pattern;
@@ -146,9 +175,7 @@ function MC_drawBody(ctx, tier, x, y, r, angle, alpha) {
     ctx.globalAlpha = alpha * 0.18;
     ctx.beginPath(); ctx.arc(0, 0, 1, 0, MC_TAU); ctx.fill();
     ctx.globalAlpha = alpha;
-    ctx.strokeStyle = P.mark[i];
-    ctx.lineWidth = 0.1;
-    ctx.beginPath(); ctx.ellipse(0, 0, 0.97, 0.3, -0.35, Math.PI, MC_TAU); ctx.stroke();
+    MC_ring(ctx, P, i, r, Math.PI, MC_TAU);
     ctx.save();
     ctx.beginPath(); ctx.arc(0, 0, 0.7, 0, MC_TAU);
     ctx.fillStyle = P.body[i]; ctx.fill(); ctx.clip();
@@ -157,7 +184,8 @@ function MC_drawBody(ctx, tier, x, y, r, angle, alpha) {
     ctx.fillStyle = G.shade;
     ctx.beginPath(); ctx.arc(0, 0, 0.7, 0, MC_TAU); ctx.fill();
     ctx.restore();
-    ctx.beginPath(); ctx.ellipse(0, 0, 0.97, 0.3, -0.35, 0, Math.PI); ctx.stroke();
+    MC_rim(ctx, P, r, 0.7);
+    MC_ring(ctx, P, i, r, 0, Math.PI);
   } else {
     ctx.beginPath(); ctx.arc(0, 0, 1, 0, MC_TAU);
     ctx.fillStyle = pattern === 'glow' ? G.core : P.body[i];
@@ -170,6 +198,7 @@ function MC_drawBody(ctx, tier, x, y, r, angle, alpha) {
     ctx.fillStyle = G.shade;
     ctx.beginPath(); ctx.arc(0, 0, 1, 0, MC_TAU); ctx.fill();
   }
+  if (pattern !== 'ring') MC_rim(ctx, P, r, 1);
   ctx.restore();
 }
 
@@ -184,13 +213,14 @@ function MC_sizeCanvas(canvas, w, h) {
 
 function BodyIcon({ tier, size = 28 }) {
   const ref = React.useRef(null);
+  const theme = MC_useTheme();
   React.useEffect(() => {
     const c = ref.current, dpr = MC_sizeCanvas(c, size, size), ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size, size);
     const r = (size / 2) * (MergeRules.TIERS[tier - 1].pattern === 'glow' ? 0.8 : 0.96);
     MC_drawBody(ctx, tier, size / 2, size / 2, r, 0.35, 1);
-  }, [tier, size]);
+  }, [tier, size, theme]);
   return <canvas ref={ref} aria-hidden="true" style={{ display: 'block', width: size, height: size, flexShrink: 0 }} />;
 }
 

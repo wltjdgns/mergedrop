@@ -1,4 +1,4 @@
-/* 행성 합치기 — 짙은 밤하늘 바탕에 밝은 천체 */
+/* 행성 합치기 — 짙은 밤하늘 바탕에 밝은 천체 (기본 = 다크), 라이트는 낮하늘 */
 
 :root {
   --paper:       #0B1026;
@@ -38,6 +38,7 @@
   --cloud:       #F4F7FF;
   --storm:       #C2462E;
   --corona:      rgba(255, 196, 60, 0.45);
+  --rim:         rgba(0, 0, 0, 0);
 
   /* 천체 1~11 (바탕 / 무늬): 운석, 소행성, 달, 수성, 화성, 금성, 지구, 해왕성, 토성, 목성, 태양 */
   --body-1:  #7C7A8A;  --mark-1:  #4D4B5C;
@@ -69,4 +70,39 @@
   --hub-button-text: var(--ink);
   --hub-radius:      12px;
   --hub-font:        var(--font-body);
+}
+
+/* 라이트: 옅은 낮하늘, 천체 색은 그대로 두고 가장자리 선으로 구분 */
+[data-theme="light"] {
+  --paper:       #EAF2FC;
+  --paper-warm:  #F8FBFF;
+  --paper-dark:  #D8E6F7;
+  --hairline:    #A7BCDB;
+
+  --ink:         #15204A;
+  --ink-soft:    #34406E;
+  --ink-mute:    #55618E;
+
+  --accent:      #2F55C4;
+  --accent-ink:  #FFFFFF;
+  --good:        #1B7F50;
+  --danger:      #C2352B;
+  --coin:        #B07A0A;
+  --label-bg:    #15204A;
+  --label-ink:   #FFFFFF;
+
+  --tube:        #BCD6F2;
+  --tube-edge:   #6C88BE;
+  --star:        #FFFFFF;
+  --line:        #C2352B;
+  --line-calm:   #526A9F;
+  --guide:       #15204A;
+  --warn:        #FF5A4D;
+  --flash:       #FFFFFF;
+  --float-ink:   #FFFFFF;
+  --float-edge:  #15204A;
+  --overlay:     rgba(234, 242, 252, 0.80);
+
+  --shade:       rgba(14, 22, 60, 0.42);
+  --rim:         rgba(21, 32, 74, 0.55);
 }
