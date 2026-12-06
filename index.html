@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>행성 합치기 - 광고 없는 합치기 퍼즐</title>
-    <meta name="description" content="광고 없이 즐기는 물리 합치기 퍼즐. 천체를 떨어뜨려 같은 것끼리 합치면 운석이 달이 되고, 달이 행성이 되고, 마지막에는 태양이 됩니다.">
+    <title>행성 합치기 - 중간 광고 없는 합치기 퍼즐</title>
+    <meta name="description" content="중간 광고 없이 즐기는 물리 합치기 퍼즐. 천체를 떨어뜨려 같은 것끼리 합치면 운석이 달이 되고, 달이 행성이 되고, 마지막에는 태양이 됩니다.">
     <link rel="canonical" href="https://jikeho.com/mergedrop/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jikeho.com/mergedrop/">
-    <meta property="og:title" content="행성 합치기 - 광고 없는 합치기 퍼즐">
-    <meta property="og:description" content="같은 천체끼리 합쳐 태양까지 키우는 광고 없는 물리 퍼즐.">
+    <meta property="og:title" content="행성 합치기 - 중간 광고 없는 합치기 퍼즐">
+    <meta property="og:description" content="같은 천체끼리 합쳐 태양까지 키우는 중간 광고 없는 물리 퍼즐.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -23,8 +23,8 @@
 </head>
 <body>
     <div style="display:none;">
-        <h1>행성 합치기 - 광고 없는 무료 합치기 퍼즐</h1>
-        <p>광고 없이 즐기는 물리 합치기 퍼즐입니다. 세로로 긴 통에 천체를 떨어뜨려 같은 것끼리 합칩니다.</p>
+        <h1>행성 합치기 - 중간 광고 없는 무료 합치기 퍼즐</h1>
+        <p>중간 광고 없이 즐기는 물리 합치기 퍼즐입니다. 세로로 긴 통에 천체를 떨어뜨려 같은 것끼리 합칩니다.</p>
         <h2>하는 법</h2>
         <ul>
             <li><strong>떨어뜨리기:</strong> 통 위에서 좌우로 끌어 자리를 정하고 손을 떼면 떨어집니다. PC에서는 마우스로 자리를 정해 클릭하거나 ←/→ 키와 스페이스를 씁니다.</li>
@@ -32,12 +32,13 @@
             <li><strong>점수:</strong> n단계 천체가 만들어지면 n(n+1)/2점입니다.</li>
             <li><strong>끝:</strong> 떨어뜨린 지 1초가 지난 천체가 위쪽 선 위에 2초 넘게 머물면 끝납니다.</li>
             <li><strong>코인:</strong> 한 판이 끝나면 점수에 따라 코인을 받고, 통 흔들기와 가장 작은 천체 지우기에 쓸 수 있습니다.</li>
-            <li><strong>광고 없음:</strong> 광고도, 시간 제한도 없습니다.</li>
+            <li><strong>중간 광고 없음:</strong> 플레이 중에는 광고가 나오지 않고, 시간 제한도 없습니다.</li>
         </ul>
     </div>
     <div id="root"></div>
     <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="ads.js?v=2"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
@@ -52,9 +53,9 @@
     <script src="hub.js?v=6" data-default-y="0.6"></script>
     <script src="progress-store.js?v=1"></script>
     <script type="text/babel" src="components/merge-canvas.jsx?v=2"></script>
-    <script type="text/babel" src="components/screens-main.jsx?v=3"></script>
+    <script type="text/babel" src="components/screens-main.jsx?v=4"></script>
     <script type="text/babel" src="components/screens-game.jsx?v=1"></script>
-    <script type="text/babel" src="components/screens-result.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-result.jsx?v=2"></script>
     <script type="text/babel" src="app.jsx?v=2"></script>
 </body>
 </html>

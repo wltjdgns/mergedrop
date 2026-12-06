@@ -37,6 +37,7 @@ function ResultScreen({ result, store, offline = false, onAgain, onMain }) {
       <StoreNotes store={store} offline={offline} />
       <PrimaryButton onClick={onAgain} disabled={store.loading}>다시 하기</PrimaryButton>
       <PrimaryButton variant="secondary" onClick={onMain}>메인으로</PrimaryButton>
+      <AdSlot place="result" style={{ marginTop: 8 }} />
     </ScreenPage>
   );
 }
